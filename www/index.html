@@ -13,7 +13,7 @@
 <script>
   (function () {
     var t = localStorage.getItem('nexa-theme');
-    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (!t) t = 'dark';
     document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://all-361db-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin />
 <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin />
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous" media="print" onload="this.media='all'" />
 <script>
 /* MapLibre is ~800KB and only the map screens need it, so it never blocks first paint. But we
  * start fetching it as soon as the browser is idle (rather than after a fixed delay) so it's
@@ -37,6 +37,8 @@ window.__maplibreReady = new Promise((resolve) => {
     if (window.maplibregl) { resolve(window.maplibregl); return; }
     var s = document.createElement("script");
     s.src = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js";
+    s.integrity = "sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj";
+    s.crossOrigin = "anonymous";
     s.onload = function () { resolve(window.maplibregl || null); };
     s.onerror = function () { resolve(null); };
     document.head.appendChild(s);
@@ -1032,6 +1034,97 @@ svg:not(.nx-no-scale){transform:scale(var(--nx-icon-scale,1));transform-origin:c
   .nx-listing:hover,.nx-sidebar__item:hover,.nx-avatar:hover,.nx-bottomnav__item.is-active svg{transform:none}
   .nx-modal,.nx-toast,.nx-listing,.nx-card,.nx-bottomnav__item::after{transition:none}
 }
+
+/* ===== Responsive and touch fixes ===== */
+.nx-filters{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+.nx-subtabs{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+.nx-bottomnav__item{align-self:stretch;min-width:0;min-height:44px}
+.nx-bottomnav__item::after{bottom:2px}
+.nx-grid:not(.nx-grid--rail){grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}
+.nx-grid:not(.nx-grid--rail)>*{min-width:0}
+.nx-grid-cats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nx-grid-cats>*{min-width:0}
+@media (max-width:359px){.nx-grid-cats{column-gap:4px}.nx-grid-cats>*{font-size:10px}}
+@media (min-width:768px){.nx-main{padding-left:24px;padding-right:24px}.nx-filters,.nx-subtabs{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}}
+@media (min-width:1280px){.nx-grid-cats{grid-template-columns:repeat(10,minmax(0,1fr))}.nx-main{padding-left:32px;padding-right:32px}.nx-filters,.nx-subtabs{margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px}}
+@media (pointer:coarse){
+  .nx-btn,.nx-btn--sm,.nx-input,.nx-select,.nx-seg__btn,.nx-subtab,.nx-tabs__btn,.nx-location-pill{min-height:44px}
+  .nx-input,.nx-select,.nx-textarea,.nx-searchbar input{font-size:16px}
+  .nx-icon-btn,.nx-back,.nx-route-head--compact .nx-back,.nx-qty-btn,.nx-cart-item__remove,.nx-input-group__action{width:44px;height:44px}
+  .nx-input-group__action{right:0}
+  .nx-input-group .nx-input{padding-right:48px}
+  .nx-section-head a{display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:44px;margin:-12px 0}
+  .nx-uploader__remove::before{content:"";position:absolute;inset:-10px}
+}
+
+/* ===== Dark glass theme ===== */
+[data-theme="dark"]{
+  --nx-bg:#090C14;--nx-surface:#121725;--nx-surface-raised:#171D2E;
+  --nx-border:rgba(255,255,255,.09);--nx-border-strong:rgba(255,255,255,.16);
+  --nx-text:#F4F6FB;--nx-text-muted:#AEB5C6;--nx-text-faint:#848DA3;
+  --nx-shadow-sm:0 2px 10px rgba(0,0,0,.28);--nx-shadow-md:0 10px 30px rgba(0,0,0,.36);--nx-shadow-lg:0 24px 60px rgba(0,0,0,.5);
+}
+[data-theme="dark"] body{background:radial-gradient(900px 500px at 85% -10%,rgba(255,106,0,.14),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(0,102,255,.12),transparent 60%),var(--nx-bg);background-attachment:fixed}
+[data-theme="dark"] :is(.nx-topbar,.nx-sidebar,.nx-bottomnav,.nx-modal){background:rgba(18,23,37,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-color:var(--nx-border)}
+[data-theme="dark"] .nx-topbar{border-bottom:1px solid var(--nx-border)}
+[data-theme="dark"] :is(.nx-card,.nx-listing,.nx-role-card,.nx-req-card,.nx-trustrow__item,.nx-empty){background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--nx-border);box-shadow:var(--nx-shadow-md)}
+[data-theme="dark"] :is(.nx-filters,.nx-subtabs){background:rgba(9,12,20,.92)}
+[data-theme="dark"] .nx-section-head h2{letter-spacing:-.02em}
+
+.nx-grid:not(.nx-grid--rail){grid-template-columns:repeat(auto-fill,minmax(min(132px,100%),1fr))}
+.nx-grid--rail{margin-right:-14px;padding-right:14px}
+[data-theme="dark"] .nx-tag:not(.is-active){background:rgba(255,255,255,.06);border-color:var(--nx-border);color:var(--nx-text-muted)}
+@media (pointer:coarse){.nx-listing__fav,.nx-listing__cart{width:44px;height:44px}.nx-bus-chip,.nx-bus-fab,.nx-tag{min-height:44px}}
+
+.nx-main,.nx-modal__body,.nx-bubble,.nx-toast{overflow-wrap:anywhere}
+.nx-back{color:var(--nx-text)}
+.nx-listing__body,.nx-listing__body *{min-width:0}
+.nx-listing__body :has(>.nx-listing__cart){flex-wrap:wrap;row-gap:6px}
+.nx-section-head .nx-chip{white-space:nowrap;flex-shrink:0;overflow-wrap:normal}
+
+.nx-skel-list{display:grid;gap:12px;padding:8px 0}
+.nx-skel-row{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--nx-border);border-radius:var(--nx-radius-md);background:var(--nx-surface)}
+.nx-skel-row__pic{width:56px;height:56px;flex:0 0 56px}
+.nx-skel-row__a{height:13px;width:70%;margin-bottom:10px}
+.nx-skel-row__b{height:11px;width:45%}
+.nx-empty{display:flex;flex-direction:column;align-items:center;margin:12px 0;border:1px dashed var(--nx-border-strong);border-radius:var(--nx-radius-lg)}
+.nx-empty p{max-width:34ch;margin:0}
+.nx-empty>.nx-btn{margin-top:18px;width:auto;min-width:180px}
+.nx-grid>.nx-empty{grid-column:1/-1}
+
+/* ===== Micro-interactions ===== */
+.nx-btn,.nx-icon-btn,.nx-listing,.nx-data-row,.nx-tag,.nx-role-card,.nx-input,.nx-select,.nx-textarea{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s,color .2s,filter .2s}
+@media (hover:hover){
+  .nx-btn:hover:not(:disabled){transform:translateY(-1px) scale(1.015);filter:brightness(1.07)}
+  .nx-role-card:hover,.nx-listing:hover{transform:translateY(-3px) scale(1.01);box-shadow:var(--nx-shadow-lg)}
+  .nx-input:hover,.nx-select:hover,.nx-textarea:hover{border-color:var(--nx-border-strong)}
+}
+.nx-btn:active:not(:disabled),.nx-tag:active,.nx-role-card:active{transform:scale(.96)}
+.nx-input:focus,.nx-select:focus,.nx-textarea:focus,.nx-searchbar:focus-within{border-color:var(--nx-marigold);box-shadow:0 0 0 3px rgba(255,106,0,.22),0 0 18px rgba(255,106,0,.18)}
+:is(.nx-btn,.nx-icon-btn,.nx-back,.nx-tag,.nx-catbadge):focus-visible{outline:2px solid var(--nx-marigold);outline-offset:3px;box-shadow:0 0 16px rgba(255,106,0,.45)}
+/* Scroll-in reveal */
+.nx-reveal{opacity:0;translate:0 12px}
+.nx-reveal.is-in{opacity:1;translate:0 0;transition:opacity .3s cubic-bezier(.2,.8,.2,1),translate .3s cubic-bezier(.2,.8,.2,1)}
+/* Toasts, pop-ups, celebration */
+.nx-toast-container{left:auto;right:16px;transform:none}
+.nx-toast{position:relative;overflow:hidden;transform:translateX(calc(100% + 24px));transition:opacity .25s,transform .32s cubic-bezier(.2,.8,.2,1)}
+.nx-toast--show{transform:translateX(0)}
+.nx-toast::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--nx-indigo);transform-origin:left;animation:nxToastTime var(--nx-toast-ms,3800ms) linear forwards}
+.nx-toast--success::after{background:var(--nx-teal)}.nx-toast--error::after{background:var(--nx-crimson)}.nx-toast--warning::after{background:var(--nx-marigold)}
+@keyframes nxToastTime{to{transform:scaleX(0)}}
+.nx-modal-overlay{transition:opacity .28s cubic-bezier(.2,.8,.2,1),backdrop-filter .28s;backdrop-filter:blur(0)}
+.nx-modal-overlay.is-open{backdrop-filter:blur(8px)}
+.nx-confetti{position:fixed;left:50%;top:45%;z-index:300;pointer-events:none}
+.nx-confetti i{position:absolute;width:8px;height:8px;border-radius:2px;animation:nxBurst .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes nxBurst{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.4);opacity:0}}
+/* Bento feature grid with spotlight border */
+#cat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;grid-auto-flow:row dense}
+#cat-grid>.nx-catbadge{position:relative;justify-content:center;min-height:96px;padding:12px 4px;border:1px solid var(--nx-border);border-radius:18px;background:var(--nx-surface)}
+#cat-grid>.nx-catbadge:nth-child(-n+2){grid-column:span 2;background:linear-gradient(135deg,color-mix(in srgb,var(--cat-fg) 18%,var(--nx-surface)),var(--nx-surface))}
+#cat-grid>.nx-catbadge::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:radial-gradient(130px circle at var(--mx,-200px) var(--my,-200px),rgba(255,140,40,.95),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s}
+#cat-grid:hover>.nx-catbadge::before,#cat-grid>.nx-catbadge:active::before{opacity:1}
+@media (min-width:768px){#cat-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#cat-grid>.nx-catbadge{min-height:116px}}
+@media (prefers-reduced-motion:reduce){.nx-confetti,.nx-toast::after{display:none}}
 </style>
 </head>
 <body>
@@ -1158,9 +1251,7 @@ setPersistence(auth, browserLocalPersistence).catch(() => {});
 const AUTH_BRIDGE_PARAM = "googleAuthSession";
 /* Set this if your app's public URL differs from where the file is served. */
 const NEXA_WEB_URL = "https://nexaa.rf.gd/index.html";
-const AUTH_BRIDGE_SESSION = (() => {
-  try { return new URLSearchParams(location.search).get(AUTH_BRIDGE_PARAM); } catch (e) { return null; }
-})();
+const AUTH_BRIDGE_SESSION = null; // disabled: a shared link could capture a victim's Google token
 function authBridgeUrl(sid) {
   // Open the lightweight standalone bridge page rather than reloading the whole ~845KB app in the
   // external browser — that full re-parse was the main cause of slow Google login. Falls back to
@@ -1386,6 +1477,8 @@ try {
 const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const escapeHTML = (str = "") => String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const safeColor = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : "#1C63C7");
+const safeUrl = (u) => (/^https?:\/\//i.test(String(u)) ? String(u) : "#");
 const money = (n) => {
   const num = Number(n || 0);
   return "Rs " + num.toLocaleString("en-IN", { maximumFractionDigits: 0 });
@@ -1435,6 +1528,22 @@ function friendlyAuthError(error) {
   };
   return map[error?.code] || error?.message || "Something went wrong. Try again.";
 }
+/* Short confetti burst after a primary action succeeds. */
+function celebrate() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.querySelector(".nx-confetti")) return;
+  const box = document.createElement("div");
+  box.className = "nx-confetti";
+  box.setAttribute("aria-hidden", "true");
+  const colors = ["#FF6A00", "#FFB020", "#00B368", "#0066FF", "#FF3B30"];
+  for (let i = 0; i < 24; i++) {
+    const p = document.createElement("i");
+    const a = (Math.PI * 2 * i) / 24, d = 70 + Math.random() * 80;
+    p.style.cssText = `--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;background:${colors[i % colors.length]}`;
+    box.append(p);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 900);
+}
 function showToast(message, type = "info", duration = 3800) {
   const layer = $("#toast-layer");
   const icons = { success: "\u2713", error: "!", warning: "\u26A0", info: "i" };
@@ -1443,6 +1552,8 @@ function showToast(message, type = "info", duration = 3800) {
   toast.setAttribute("role", "status");
   toast.innerHTML = `<span class="nx-toast__icon" aria-hidden="true">${icons[type] || "i"}</span><span class="nx-toast__msg"></span>`;
   toast.querySelector(".nx-toast__msg").textContent = message;
+  toast.style.setProperty("--nx-toast-ms", duration + "ms");
+  if (type === "success" && /placed|published|posted|booked|confirmed|activated|submitted|completed|created|offer sent|is live/i.test(message)) celebrate();
   layer.appendChild(toast);
   requestAnimationFrame(() => toast.classList.add("nx-toast--show"));
   setTimeout(() => {
@@ -1538,7 +1649,7 @@ const store = {
     user: null,        // firebase auth user
     profile: null,     // users/{uid} snapshot
     role: "user",      // "user" | "seller" | "admin"
-    theme: localStorage.getItem("nexa-theme") || "light",
+    theme: localStorage.getItem("nexa-theme") || "dark",
     location: { label: localStorage.getItem("nexa-location-label") || "", lat: null, lng: null },
     online: navigator.onLine,
     route: { name: "home", params: {}, query: {} },
@@ -2892,7 +3003,7 @@ async function craftEventNotification(kind, vars) {
 }
 
 /* Rides */
-function genOtp() { return String(Math.floor(1000 + Math.random() * 9000)); }
+function genOtp() { return String(1000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 9000)); }
 function driverRoleKeyForType(type) { return type === "bike" ? "rider" : type === "delivery" ? "deliveryPartner" : "driver"; }
 async function createRideRequest({ rider, type, pickup, dropoff, fare, distanceKm }) {
   const id = push(child(ref(db), "rides")).key;
@@ -3448,8 +3559,10 @@ function el(tag, { className, html, text, onClick, attrs, children } = {}) {
   if (children) (Array.isArray(children) ? children : [children]).forEach((c) => c && node.append(c));
   return node;
 }
-function spinner(size = 24) {
-  return `<div class="nx-loader"><div class="nx-spin" style="width:${size}px;height:${size}px;border-width:${Math.max(2, size/10)}px;color:var(--nx-marigold)"></div></div>`;
+function spinner() {
+  // Content areas show a skeleton of list rows while data loads.
+  const row = `<div class="nx-skel-row"><div class="nx-skel nx-skel-row__pic"></div><div class="nx-grow"><div class="nx-skel nx-skel-row__a"></div><div class="nx-skel nx-skel-row__b"></div></div></div>`;
+  return `<div class="nx-skel-list" role="status" aria-label="Loading">${row.repeat(4)}</div>`;
 }
 /* Skeleton placeholder for grids of cards (listings, verticals) — shown while
    the first Firebase read resolves, so the layout doesn't pop in empty. */
@@ -3470,12 +3583,25 @@ function debounce(fn, wait = 200) {
   let t;
   return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
 }
+/* Picks a helpful next step for an empty screen that didn't supply its own button. */
+function emptyAction(iconName, title = "", sub = "") {
+  const make = (text, onClick) => el("button", { className: "nx-btn nx-btn--primary nx-btn--sm nx-empty__cta", text, onClick });
+  if (/couldn't load/i.test(title)) return make("Try again", () => runRouter());
+  if (/not found|isn't/i.test(title)) return make("Go home", () => navigate("/"));
+  if (/matches|no roles match/i.test(title)) return make("Clear search", () => runRouter());
+  if (/favorites|conversations yet/i.test(title) || /^No orders yet$/.test(title) && iconName !== "cart") return make("Browse marketplace", () => navigate("/marketplace"));
+  if (title === "No rides yet") return make("Book a ride", () => navigate("/rides"));
+  if (title === "No notifications") return make("Explore Nexa", () => navigate("/explore"));
+  if (iconName === "clock" || /from the marketplace/i.test(sub)) return make("Browse marketplace", () => navigate("/marketplace"));
+  return null;
+}
 function emptyState({ icon: iconName = "explore", title, sub, action }) {
   const wrap = el("div", { className: "nx-empty" });
   wrap.innerHTML = `<div class="nx-empty__icon">${icon(iconName, { size: 52, sw: 1.5 })}</div><h3></h3><p></p>`;
   wrap.querySelector("h3").textContent = title || "Nothing here yet";
   wrap.querySelector("p").textContent = sub || "";
-  if (action) wrap.append(action);
+  const cta = action || emptyAction(iconName, title, sub);
+  if (cta) wrap.append(cta);
   return wrap;
 }
 function renderStars(rating, { size = 16, interactive = false, nameAttr = "rating" } = {}) {
@@ -3542,7 +3668,7 @@ function closeModal() {
   if (activeModal) {
     const m = activeModal;
     m.classList.remove("is-open");
-    setTimeout(() => m.remove(), 220);
+    setTimeout(() => m.remove(), 300);
     activeModal = null;
     const cb = activeModalOnClose; activeModalOnClose = null;
     if (cb) { try { cb(); } catch (e) { console.error(e); } }
@@ -3569,7 +3695,7 @@ function listingCard(listing) {
       <h4 class="nx-listing__title"></h4>
       ${listing.shopName ? `<div class="nx-listing__shop">${icon("store")}<span></span></div>` : ""}
       <div class="nx-listing__meta">
-        <span>${escapeHTML(listing.condition || "new")} \u00B7 ${escapeHTML(listing.location || "Nepal")}${(listing.roleKey || "seller") === "seller" && listing.stock > 0 ? ` \u00B7 ${listing.stock} left` : ""}</span>
+        <span>${escapeHTML(listing.condition || "new")} \u00B7 ${escapeHTML(listing.location || "Nepal")}${(listing.roleKey || "seller") === "seller" && listing.stock > 0 ? ` \u00B7 ${Number(listing.stock) || 0} left` : ""}</span>
         ${distKm != null ? `<span class="nx-listing__dist">${icon("pin", { size: 11 })}${formatDistance(distKm)}</span>` : ""}
       </div>
       <div class="nx-listing__foot">
@@ -3814,39 +3940,7 @@ function renderAuthShell() {
             // fall through to the browser handoff below
           }
         }
-        // Free fallback: hand off to the real browser and wait for the token to come back.
-        let bridgeUrl = "";
-        openModal({
-          title: "Continue in your browser",
-          body: `<p style="font-size:13px;color:var(--nx-text-muted);margin:0 0 12px">Google only allows sign-in in a real browser, so we've opened one for you. Finish signing in there and this screen will continue automatically.</p>
-            <div style="display:flex;align-items:center;gap:10px;justify-content:center;padding:6px 0 2px">
-              <span class="nx-spin" style="width:18px;height:18px;border-width:2px;display:inline-block;color:var(--nx-marigold)"></span>
-              <span style="font-size:13px;font-weight:600">Waiting for sign-in\u2026</span>
-            </div>`,
-          actions: [
-            { label: "Open browser again", variant: "secondary", onClick: () => { if (bridgeUrl) openExternalUrl(bridgeUrl); } },
-            { label: "Copy link instead", variant: "secondary", onClick: async () => {
-              if (!bridgeUrl) return;
-              const m = medianBridge();
-              try {
-                if (m && m.clipboard && typeof m.clipboard.set === "function") m.clipboard.set(bridgeUrl);
-                else await navigator.clipboard.writeText(bridgeUrl);
-                showToast("Link copied \u2014 paste it into Chrome or Safari to sign in.", "success", 5000);
-              } catch (e) { showToast("Couldn't copy the link.", "error"); }
-            }},
-          ],
-        });
-        try {
-          const idToken = await startBrowserGoogleLogin(({ url }) => { bridgeUrl = url; });
-          const result = await signInWithCredential(auth, GoogleAuthProvider.credential(idToken));
-          closeModal();
-          await handleGoogleAuthResult(result.user);
-        } catch (bErr) {
-          closeModal();
-          const msg = String((bErr && bErr.message) || "");
-          if (msg === "bridge-timeout") showToast("Sign-in timed out. Please try again.", "warning", 4000);
-          else { console.error("Browser Google sign-in failed", bErr); showToast("Google sign-in failed. You can also use email or phone.", "error", 5000); }
-        }
+        showToast("Google sign-in isn't available here. Please use email login.", "warning", 5000);
         return;
       }
       const result = await signInWithPopup(auth, googleProvider);
@@ -6485,7 +6579,7 @@ async function orderRow(ord, onChange) {
   const canCancel = isPending;
   const actionsHtml = [
     canTrack ? `<button class="nx-btn nx-btn--secondary nx-btn--sm" data-track="${ord.deliveryRideId}">${icon("package", { size: 14 })}Track</button>` : "",
-    ord.courierTrackingUrl ? `<a class="nx-btn nx-btn--secondary nx-btn--sm" href="${escapeHTML(ord.courierTrackingUrl)}" target="_blank" rel="noopener" data-act="track-courier">${icon("package", { size: 14 })}Track delivery${ord.courierOrderId ? " (" + escapeHTML(ord.courierOrderId) + ")" : ""}</a>` : "",
+    ord.courierTrackingUrl ? `<a class="nx-btn nx-btn--secondary nx-btn--sm" href="${escapeHTML(safeUrl(ord.courierTrackingUrl))}" target="_blank" rel="noopener" data-act="track-courier">${icon("package", { size: 14 })}Track delivery${ord.courierOrderId ? " (" + escapeHTML(ord.courierOrderId) + ")" : ""}</a>` : "",
     canConfirm ? `<button class="nx-btn nx-btn--primary nx-btn--sm" data-act="confirm">${icon("check", { size: 14 })}Confirm received</button>` : "",
     canReview ? `<button class="nx-btn nx-btn--primary nx-btn--sm" data-act="review">${icon("chat", { size: 14 })}Leave a review</button>` : "",
     canCancel ? `<button class="nx-btn nx-btn--ghost nx-btn--sm" data-act="cancel">Cancel</button>` : "",
@@ -8063,7 +8157,7 @@ function renderRideTrack({ params }) {
         <div class="nx-row nx-row--between">
           <div class="nx-grow">
             <strong>${escapeHTML(of.name || "Driver")}</strong>
-            <div style="font-size:12px;color:var(--nx-text-faint);margin-top:2px">${of.rating ? "\u2605 " + Number(of.rating).toFixed(1) + (of.ratingCount ? ` (${of.ratingCount})` : "") + " \u00B7 " : ""}${of.distanceKm != null ? escapeHTML(Number(of.distanceKm).toFixed(1)) + " km away" : (of.vehicle ? escapeHTML(of.vehicle) : "")}</div>
+            <div style="font-size:12px;color:var(--nx-text-faint);margin-top:2px">${of.rating ? "\u2605 " + Number(of.rating).toFixed(1) + (of.ratingCount ? ` (${Number(of.ratingCount) || 0})` : "") + " \u00B7 " : ""}${of.distanceKm != null ? escapeHTML(Number(of.distanceKm).toFixed(1)) + " km away" : (of.vehicle ? escapeHTML(of.vehicle) : "")}</div>
           </div>
           <div style="text-align:right"><div style="font-weight:800;font-size:18px;color:var(--nx-marigold-deep)">${escapeHTML(money(of.price))}</div></div>
         </div>
@@ -8662,7 +8756,7 @@ function renderBusTracker() {
     const pts = g.pts.map((p) => [p.lat, p.lng]);
     routeLine = L.polyline(pts, { color: r.color || "#1C63C7", weight: 5 }).addTo(map);
     g.pts.forEach((s, i) => {
-      const m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "nx-map-pin", html: `<div class="nx-map-pin__dot" style="background:${r.color || "#1C63C7"};width:13px;height:13px"></div>`, iconSize: [13, 13] }) }).addTo(map);
+      const m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "nx-map-pin", html: `<div class="nx-map-pin__dot" style="background:${safeColor(r.color)};width:13px;height:13px"></div>`, iconSize: [13, 13] }) }).addTo(map);
       m.on("click", () => { stopSel.value = `${routeId}:${i}`; onStopChange(); });
       stopMarkers.push(m);
     });
@@ -8821,7 +8915,7 @@ function renderBusTracker() {
         ? `<div class="nx-bus-eta ${eta < 45 ? "nx-bus-eta--due" : ""}">${fmtEta(eta)}${eta >= 45 ? "<small>away</small>" : ""}</div>`
         : (dist != null ? `<div class="nx-bus-eta" style="font-size:14px">${fmtDist(dist)}<small>from you</small></div>` : "");
       row.innerHTML = `
-        <div class="nx-bus-row__badge" style="background:${b.routeColor || "#1C63C7"}">${icon("bus", { size: 21 })}<span class="nx-bus-row__code">${escapeHTML(String(b.code || "\u2013"))}</span></div>
+        <div class="nx-bus-row__badge" style="background:${safeColor(b.routeColor)}">${icon("bus", { size: 21 })}<span class="nx-bus-row__code">${escapeHTML(String(b.code || "\u2013"))}</span></div>
         <div class="nx-grow" style="min-width:0">
           <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(b.routeName || "Bus")}</strong>
           <div style="font-size:12px;color:var(--nx-text-faint);margin-top:2px">${b.plate ? escapeHTML(b.plate) + " \u00B7 " : ""}${stale ? "may be offline" : "updated " + timeAgo(b.updatedAt)}</div>
@@ -10186,7 +10280,7 @@ function roleApplyFieldsHTML(category, existing) {
 async function renderRoleApply({ params }) {
   const o = outlet();
   const key = params.key;
-  o.innerHTML = `${routeHead({ title: "Loading\u2026", back: "/roles" })}${spinner()}`;
+  o.innerHTML = `${routeHead({ title: "Role", back: "/roles" })}${spinner()}`;
   const [defs, existing] = await Promise.all([loadRoleTypes(), snapshotOnce(paths.roleApp(store.state.user.uid, key))]);
   const def = defs.find((d) => d.key === key);
   if (!def || !def.enabled) { o.innerHTML = routeHead({ title: "Not available", back: "/roles" }); o.append(emptyState({ title: "This role isn't available right now." })); return; }
@@ -10775,6 +10869,43 @@ onAuthStateChanged(auth, async (user) => {
     hideSplash();
   }
 });
+</script>
+<script>
+/* Scroll-in reveal and cursor spotlight */
+(function () {
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var SEL = "#route-outlet > :not(.nx-grid):not(.nx-grid-cats):not([class*='map']):not([class*='bus']):not([class*='chat']), .nx-data-row, .nx-section-head";
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, delay = Math.min(n++, 6) * 40;
+        io.unobserve(el);
+        el.style.transitionDelay = delay + "ms";
+        el.classList.add("is-in");
+        setTimeout(function () { el.classList.remove("nx-reveal", "is-in"); el.style.transitionDelay = ""; }, delay + 340);
+      });
+    });
+    var seen = new WeakSet();
+    var scan = function () {
+      document.querySelectorAll(SEL).forEach(function (el) {
+        if (seen.has(el)) return;
+        seen.add(el); el.classList.add("nx-reveal"); io.observe(el);
+      });
+    };
+    new MutationObserver(scan).observe(document.getElementById("view-root") || document.body, { childList: true, subtree: true });
+    scan();
+  }
+  document.addEventListener("pointermove", function (e) {
+    var grid = e.target.closest && e.target.closest("#cat-grid");
+    if (!grid) return;
+    Array.prototype.forEach.call(grid.children, function (c) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
