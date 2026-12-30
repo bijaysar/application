@@ -1,0 +1,15 @@
+# Private files: never commit these
+private/
+.env
+.env.*
+*.keystore
+*.jks
+keystore.properties
+*.pem
+*serviceAccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+
+# Build output
+node_modules/
+android/
